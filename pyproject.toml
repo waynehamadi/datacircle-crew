@@ -1,0 +1,32 @@
+[project]
+name = "datacircle_crew"
+version = "0.1.0"
+description = "A CrewAI crew that finds the best GTM API plan for a job, from Datacircle's open API"
+authors = [{ name = "Datacircle", email = "wayne@datacircle.dev" }]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai>=1.15.39,<2.0.0"
+]
+
+[project.urls]
+Homepage = "https://datacircle.dev"
+Documentation = "https://api.datacircle.dev/v1/openapi.json"
+Repository = "https://github.com/waynehamadi/datacircle-crew"
+
+[project.scripts]
+datacircle_crew = "datacircle_crew.main:run"
+run_crew = "datacircle_crew.main:run"
+train = "datacircle_crew.main:train"
+replay = "datacircle_crew.main:replay"
+test = "datacircle_crew.main:test"
+run_with_trigger = "datacircle_crew.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+project_id = "fa5a73aa-e2ed-4c03-8a4b-47511d1404bf"

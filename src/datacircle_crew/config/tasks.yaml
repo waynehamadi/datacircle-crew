@@ -1,0 +1,23 @@
+research_task:
+  description: >
+    Find the API on Datacircle's sheet that does this job: {need}.
+    Call list_gtm_apis with one or two words of the job, like 'email', to find
+    the API's slug, then best_gtm_api_plans with that slug and limit 5.
+  expected_output: >
+    The API's name, its slug and its best page (bestPage), then its 5 best
+    plans, each with its rank, provider, plan, score, $ per 1,000 (perThousand),
+    $ per 1,000 when nothing is found (notFoundPerThousand) and its page on
+    datacircle.dev (page), every number as the tool gives it.
+  agent: api_researcher
+
+advice_task:
+  description: >
+    From the research, pick the plan to buy for this job: {need}, at about
+    {volume} calls a month. Name one pick and two other good plans. Use only
+    the plans and numbers of the research, as they are written there.
+  expected_output: >
+    A short markdown note: the pick and why in three lines, then the two other
+    plans in a line each. Each plan with its score, its $ per 1,000 and its
+    page link on datacircle.dev. Then the API's best page.
+    Formatted as markdown without '```'
+  agent: buying_advisor
