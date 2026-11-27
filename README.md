@@ -30,6 +30,23 @@ Each plan has a price, a score and a provider. Each plan also links to the plan'
 
 The spec: https://api.datacircle.dev/v1/openapi.json. At most 60 calls a minute from one address.
 
+## Or use the MCP server
+
+You can give an agent Datacircle's MCP server instead of the tools. It needs no key either:
+
+```python
+from crewai import Agent
+
+researcher = Agent(
+    role="GTM API researcher",
+    goal="Find the best API plan for a task",
+    backstory="You read Datacircle's sheet of GTM API plans.",
+    mcps=["https://api.datacircle.dev/mcp"],
+)
+```
+
+The agent then has the server's two tools. `list_apis` lists the GTM APIs on the sheet, and `search_plans` finds their plans by API, provider or price, the best first.
+
 ## Requirements
 
 - Python 3.10 to 3.13 and [uv](https://docs.astral.sh/uv/)
@@ -88,6 +105,7 @@ Under $10 per 1,000, best value for the number of calls needed. Nothing charged 
 - Datacircle: https://datacircle.dev
 - What each field means: https://datacircle.dev/fields
 - The API's spec: https://api.datacircle.dev/v1/openapi.json
+- The MCP server: https://datacircle.dev/docs/mcp
 
 ## License
 
